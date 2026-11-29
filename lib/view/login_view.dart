@@ -4,6 +4,7 @@ import '../controller/login_controller.dart';
 import '../model/app_info.dart';
 import '../model/login_model.dart';
 import 'home_view.dart';
+import 'register_view.dart';
 
 const Color _headerOrange = Color(0xFFB84A1B);
 const Color _primaryDark = Color(0xFF1E0A3C);
@@ -221,6 +222,23 @@ class _LoginViewState extends State<LoginView> {
                         onPressed: () {
                           // TODO: Add Facebook sign-in.
                         },
+                      ),
+                      const SizedBox(height: 16),
+
+                      Center(
+                        child: TextButton(
+                          onPressed: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => const RegisterView(),
+                              ),
+                            );
+                          },
+                          child: const Text(
+                            "Don't have an account? Sign up",
+                            style: TextStyle(color: _linkTeal, fontSize: 13),
+                          ),
+                        ),
                       ),
                     ],
                   ),
