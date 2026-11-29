@@ -5,12 +5,7 @@ import '../model/app_info.dart';
 import '../model/login_model.dart';
 import 'home_view.dart';
 import 'register_view.dart';
-
-const Color _headerOrange = Color(0xFFB84A1B);
-const Color _primaryDark = Color(0xFF1E0A3C);
-const Color _linkTeal = Color(0xFF0F6E56);
-const Color _borderGrey = Color(0xFFD0D0D0);
-const Color _hintGrey = Color(0xFF8A8A8A);
+import '../const/app_colors.dart';
 
 class LoginView extends StatefulWidget {
   const LoginView({super.key});
@@ -60,7 +55,7 @@ class _LoginViewState extends State<LoginView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _headerOrange,
+      backgroundColor: AppColors.headerOrange,
       body: SafeArea(
         bottom: false,
         child: Column(
@@ -109,7 +104,7 @@ class _LoginViewState extends State<LoginView> {
                         style: TextStyle(
                           fontSize: 28,
                           fontWeight: FontWeight.bold,
-                          color: _primaryDark,
+                          color: AppColors.primaryDark,
                         ),
                       ),
                       const SizedBox(height: 28),
@@ -131,7 +126,7 @@ class _LoginViewState extends State<LoginView> {
                             _obscurePassword
                                 ? Icons.visibility_outlined
                                 : Icons.visibility_off_outlined,
-                            color: _hintGrey,
+                            color: AppColors.borderGrey,
                           ),
                           onPressed: () {
                             setState(
@@ -149,7 +144,10 @@ class _LoginViewState extends State<LoginView> {
                           },
                           child: const Text(
                             'Forgot Password?',
-                            style: TextStyle(color: _linkTeal, fontSize: 13),
+                            style: TextStyle(
+                              color: AppColors.linkTeal,
+                              fontSize: 13,
+                            ),
                           ),
                         ),
                       ),
@@ -161,7 +159,7 @@ class _LoginViewState extends State<LoginView> {
                         child: ElevatedButton(
                           onPressed: _isLoading ? null : _onLoginPressed,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: _primaryDark,
+                            backgroundColor: AppColors.primaryDark,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
@@ -190,19 +188,19 @@ class _LoginViewState extends State<LoginView> {
                       // "SIGN IN" divider
                       Row(
                         children: const [
-                          Expanded(child: Divider(color: _borderGrey)),
+                          Expanded(child: Divider(color: AppColors.borderGrey)),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 12),
                             child: Text(
                               'SIGN IN',
                               style: TextStyle(
                                 fontSize: 12,
-                                color: _hintGrey,
+                                color: AppColors.hintGrey,
                                 letterSpacing: 1,
                               ),
                             ),
                           ),
-                          Expanded(child: Divider(color: _borderGrey)),
+                          Expanded(child: Divider(color: AppColors.borderGrey)),
                         ],
                       ),
                       const SizedBox(height: 20),
@@ -236,7 +234,10 @@ class _LoginViewState extends State<LoginView> {
                           },
                           child: const Text(
                             "Don't have an account? Sign up",
-                            style: TextStyle(color: _linkTeal, fontSize: 13),
+                            style: TextStyle(
+                              color: AppColors.linkTeal,
+                              fontSize: 13,
+                            ),
                           ),
                         ),
                       ),
@@ -263,8 +264,8 @@ class _LoginViewState extends State<LoginView> {
       obscureText: obscureText,
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: const TextStyle(color: _hintGrey, fontSize: 14),
-        prefixIcon: Icon(icon, color: _hintGrey),
+        hintStyle: const TextStyle(color: AppColors.hintGrey, fontSize: 14),
+        prefixIcon: Icon(icon, color: AppColors.hintGrey),
         suffixIcon: suffix,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
@@ -272,11 +273,14 @@ class _LoginViewState extends State<LoginView> {
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: _borderGrey),
+          borderSide: const BorderSide(color: AppColors.borderGrey),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: _primaryDark, width: 1.5),
+          borderSide: const BorderSide(
+            color: AppColors.primaryDark,
+            width: 1.5,
+          ),
         ),
       ),
     );
@@ -293,8 +297,8 @@ class _LoginViewState extends State<LoginView> {
       child: OutlinedButton(
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
-          foregroundColor: _primaryDark,
-          side: const BorderSide(color: _borderGrey),
+          foregroundColor: AppColors.primaryDark,
+          side: const BorderSide(color: AppColors.borderGrey),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),

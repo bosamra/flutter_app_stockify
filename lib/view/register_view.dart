@@ -3,11 +3,7 @@ import 'package:flutter/material.dart';
 import '../controller/register_controller.dart';
 import '../model/app_info.dart';
 import '../model/register_model.dart';
-
-const Color _headerOrange = Color(0xFFB84A1B);
-const Color _primaryDark = Color(0xFF1E0A3C);
-const Color _borderGrey = Color(0xFFD0D0D0);
-const Color _hintGrey = Color(0xFF8A8A8A);
+import '../const/app_colors.dart';
 
 class RegisterView extends StatefulWidget {
   const RegisterView({super.key});
@@ -61,7 +57,7 @@ class _RegisterViewState extends State<RegisterView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _headerOrange,
+      backgroundColor: AppColors.headerOrange,
       body: SafeArea(
         bottom: false,
         child: Column(
@@ -111,7 +107,7 @@ class _RegisterViewState extends State<RegisterView> {
                         style: TextStyle(
                           fontSize: 28,
                           fontWeight: FontWeight.bold,
-                          color: _primaryDark,
+                          color: AppColors.primaryDark,
                         ),
                       ),
                       const SizedBox(height: 28),
@@ -133,7 +129,7 @@ class _RegisterViewState extends State<RegisterView> {
                             _obscurePassword
                                 ? Icons.visibility_outlined
                                 : Icons.visibility_off_outlined,
-                            color: _hintGrey,
+                            color: AppColors.hintGrey,
                           ),
                           onPressed: () {
                             setState(
@@ -154,7 +150,7 @@ class _RegisterViewState extends State<RegisterView> {
                             _obscureConfirm
                                 ? Icons.visibility_outlined
                                 : Icons.visibility_off_outlined,
-                            color: _hintGrey,
+                            color: AppColors.hintGrey,
                           ),
                           onPressed: () {
                             setState(() => _obscureConfirm = !_obscureConfirm);
@@ -169,7 +165,7 @@ class _RegisterViewState extends State<RegisterView> {
                         child: ElevatedButton(
                           onPressed: _isLoading ? null : _onRegisterPressed,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: _primaryDark,
+                            backgroundColor: AppColors.primaryDark,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
@@ -237,8 +233,8 @@ class _RegisterViewState extends State<RegisterView> {
       obscureText: obscureText,
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: const TextStyle(color: _hintGrey, fontSize: 14),
-        prefixIcon: Icon(icon, color: _hintGrey),
+        hintStyle: const TextStyle(color: AppColors.hintGrey, fontSize: 14),
+        prefixIcon: Icon(icon, color: AppColors.hintGrey),
         suffixIcon: suffix,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
@@ -246,11 +242,14 @@ class _RegisterViewState extends State<RegisterView> {
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: _borderGrey),
+          borderSide: const BorderSide(color: AppColors.borderGrey),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: _primaryDark, width: 1.5),
+          borderSide: const BorderSide(
+            color: AppColors.primaryDark,
+            width: 1.5,
+          ),
         ),
       ),
     );

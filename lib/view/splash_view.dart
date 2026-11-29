@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../controller/splash_controller.dart';
 import '../model/app_info.dart';
+import '../const/app_colors.dart';
 
 class SplashView extends StatefulWidget {
   const SplashView({super.key});
@@ -51,7 +52,6 @@ class _SplashViewState extends State<SplashView>
       backgroundColor: Colors.white,
       body: Stack(
         children: [
-          // الشعار في منتصف الشاشة
           Center(
             child: FadeTransition(
               opacity: _fadeAnimation,
@@ -67,14 +67,13 @@ class _SplashViewState extends State<SplashView>
             ),
           ),
 
-          // مؤشر التحميل في الأسفل
           const Positioned(
             left: 0,
             right: 0,
             bottom: 60,
             child: Center(
               child: CircularProgressIndicator(
-                color: Color(0xFFB84A1B),
+                color: AppColors.headerOrange,
                 strokeWidth: 3,
               ),
             ),
