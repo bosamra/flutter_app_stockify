@@ -12,5 +12,6 @@ class AppColors {
 
   // Borders and backgrounds
   static const Color borderGrey = Color(0xFFD0D0D0);
+  static const Color authBorder = Color(0xFFD8CFE2);
   static const Color white = Colors.white;
 }

@@ -1,8 +1,10 @@
+import '../const/app_images.dart';
+
 class AppInfo {
   static const String name = 'Stockify';
-  static const String logoPath = 'assets/images/stockify.jpeg';
-  static const String loginPath = 'assets/images/login.jpeg';
-  static const String googleIconPath = 'assets/images/google.png';
-  static const String facebookIconPath = 'assets/images/facebook.png';
+  static const String logoPath = AppImages.stockify;
+  static const String loginPath = AppImages.logoTransparent;
+  static const String googleIconPath = AppImages.google;
+  static const String facebookIconPath = AppImages.facebook;
   static const Duration splashDuration = Duration(seconds: 3);
 }

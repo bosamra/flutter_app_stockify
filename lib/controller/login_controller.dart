@@ -1,6 +1,25 @@
+import 'package:flutter/foundation.dart';
+
+import 'local_auth_controller.dart';
 import '../model/login_model.dart';
 
-class LoginController {
+class LoginController extends ChangeNotifier {
+  LoginController({LocalAuthController? authController})
+    : _authController = authController ?? LocalAuthController();
+
+  final LocalAuthController _authController;
+
+  bool _isLoading = false;
+  bool _isPasswordObscured = true;
+
+  bool get isLoading => _isLoading;
+  bool get isPasswordObscured => _isPasswordObscured;
+
+  void togglePasswordVisibility() {
+    _isPasswordObscured = !_isPasswordObscured;
+    notifyListeners();
+  }
+
   /// Returns an error message if the input is invalid, or null if it is valid.
   String? validate(LoginModel model) {
     if (model.emailOrUsername.trim().isEmpty) {
@@ -20,10 +39,17 @@ class LoginController {
     final validationError = validate(model);
     if (validationError != null) return validationError;
 
-    // Placeholder: simulates a network request.
-    // Replace this with your real authentication call later.
-    await Future.delayed(const Duration(seconds: 1));
+    _isLoading = true;
+    notifyListeners();
 
-    return null;
+    try {
+      return await _authController.login(
+        emailOrUsername: model.emailOrUsername,
+        password: model.password,
+      );
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
   }
 }

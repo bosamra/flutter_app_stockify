@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../controller/splash_controller.dart';
 import '../model/app_info.dart';
 import '../const/app_colors.dart';
+import 'login_view.dart';
 
 class SplashView extends StatefulWidget {
   const SplashView({super.key});
@@ -37,7 +40,14 @@ class _SplashViewState extends State<SplashView>
     _scaleAnimation = Tween<double>(begin: 0.8, end: 1.0).animate(curved);
 
     _animationController.forward();
-    _controller.startSplash(context);
+    unawaited(_navigateToLogin());
+  }
+
+  Future<void> _navigateToLogin() async {
+    await _controller.waitForSplash();
+    if (!mounted) return;
+    Navigator.of(context)
+        .pushReplacement(MaterialPageRoute(builder: (_) => const LoginView()));
   }
 
   @override

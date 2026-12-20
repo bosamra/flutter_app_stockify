@@ -1,11 +1,15 @@
 class RegisterModel {
-  final String emailOrUsername;
+  final String username;
+  final String email;
   final String password;
   final String confirmPassword;
 
   const RegisterModel({
-    required this.emailOrUsername,
+    String? username,
+    String? email,
+    String? emailOrUsername,
     required this.password,
     required this.confirmPassword,
-  });
+  }) : username = username ?? emailOrUsername ?? '',
+       email = email ?? emailOrUsername ?? '';
 }

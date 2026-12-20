@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../controller/register_controller.dart';
 import '../model/app_info.dart';
 import '../model/register_model.dart';
 import '../const/app_colors.dart';
+import '../widgets/auth_text_field.dart';
+import '../widgets/primary_action_button.dart';
 
 class RegisterView extends StatefulWidget {
   const RegisterView({super.key});
@@ -14,16 +17,15 @@ class RegisterView extends StatefulWidget {
 
 class _RegisterViewState extends State<RegisterView> {
   final RegisterController _controller = RegisterController();
+  final TextEditingController _usernameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmController = TextEditingController();
 
-  bool _obscurePassword = true;
-  bool _obscureConfirm = true;
-  bool _isLoading = false;
-
   @override
   void dispose() {
+    _controller.dispose();
+    _usernameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     _confirmController.dispose();
@@ -31,18 +33,26 @@ class _RegisterViewState extends State<RegisterView> {
   }
 
   Future<void> _onRegisterPressed() async {
-    setState(() => _isLoading = true);
-
-    final error = await _controller.register(
-      RegisterModel(
-        emailOrUsername: _emailController.text,
-        password: _passwordController.text,
-        confirmPassword: _confirmController.text,
-      ),
-    );
+    String? error;
+    try {
+      error = await _controller.register(
+        RegisterModel(
+          username: _usernameController.text,
+          email: _emailController.text,
+          password: _passwordController.text,
+          confirmPassword: _confirmController.text,
+        ),
+      );
+    } on PlatformException catch (exception) {
+      error =
+          'Local registration failed: ${exception.message ?? exception.code}';
+    } on FormatException catch (exception) {
+      error = 'Local account data is invalid: ${exception.message}';
+    } on StateError catch (exception) {
+      error = exception.message.toString();
+    }
 
     if (!mounted) return;
-    setState(() => _isLoading = false);
 
     if (error != null) {
       ScaffoldMessenger.of(context)
@@ -56,221 +66,139 @@ class _RegisterViewState extends State<RegisterView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.headerOrange,
-      body: SafeArea(
-        bottom: false,
-        child: Column(
-          children: [
-            // Orange header with the logo
-            Expanded(
-              flex: 2,
-              child: Center(
+    return ListenableBuilder(
+      listenable: _controller,
+      builder: (context, _) => Scaffold(
+        backgroundColor: AppColors.headerOrange,
+        body: SafeArea(
+          bottom: false,
+          child: Column(
+            children: [
+              Expanded(
+                flex: 2,
+                child: Stack(
+                  children: [
+                    Align(
+                      alignment: const Alignment(0, -0.1),
+                      child: Image.asset(
+                        AppInfo.loginPath,
+                        width: 250,
+                        height: 250,
+                        fit: BoxFit.contain,
+                        semanticLabel: '${AppInfo.name} logo',
+                      ),
+                    ),
+                    Positioned(
+                      top: 0,
+                      left: 4,
+                      child: IconButton(
+                        tooltip: 'Back',
+                        onPressed: () => Navigator.of(context).maybePop(),
+                        icon: const Icon(Icons.arrow_back_rounded),
+                        color: Colors.white,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              Expanded(
+                flex: 3,
                 child: Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
+                  width: double.infinity,
+                  decoration: const BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(24),
-                    boxShadow: const [
-                      BoxShadow(
-                        color: Colors.black26,
-                        blurRadius: 12,
-                        offset: Offset(0, 6),
-                      ),
-                    ],
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(32),
+                    ),
                   ),
-                  child: Image.asset(
-                    AppInfo.loginPath,
-                    height: 150,
-                    fit: BoxFit.contain,
-                    semanticLabel: '${AppInfo.name} logo',
-                  ),
-                ),
-              ),
-            ),
-
-            // White card with the sign-in form
-            Expanded(
-              flex: 3,
-              child: Container(
-                width: double.infinity,
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
-                ),
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
-                  child: Column(
-                    children: [
-                      const Text(
-                        'Sign In',
-                        style: TextStyle(
-                          fontSize: 28,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.primaryDark,
-                        ),
-                      ),
-                      const SizedBox(height: 28),
-
-                      _buildTextField(
-                        controller: _emailController,
-                        hint: 'Enter your email or username',
-                        icon: Icons.mail_outline,
-                      ),
-                      const SizedBox(height: 16),
-
-                      _buildTextField(
-                        controller: _passwordController,
-                        hint: 'Enter your password',
-                        icon: Icons.lock_outline,
-                        obscureText: _obscurePassword,
-                        suffix: IconButton(
-                          icon: Icon(
-                            _obscurePassword
-                                ? Icons.visibility_outlined
-                                : Icons.visibility_off_outlined,
-                            color: AppColors.hintGrey,
-                          ),
-                          onPressed: () {
-                            setState(
-                              () => _obscurePassword = !_obscurePassword,
-                            );
-                          },
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-
-                      _buildTextField(
-                        controller: _confirmController,
-                        hint: 'Confirm Your password',
-                        icon: Icons.lock_outline,
-                        obscureText: _obscureConfirm,
-                        suffix: IconButton(
-                          icon: Icon(
-                            _obscureConfirm
-                                ? Icons.visibility_outlined
-                                : Icons.visibility_off_outlined,
-                            color: AppColors.hintGrey,
-                          ),
-                          onPressed: () {
-                            setState(() => _obscureConfirm = !_obscureConfirm);
-                          },
-                        ),
-                      ),
-                      const SizedBox(height: 28),
-
-                      SizedBox(
-                        width: double.infinity,
-                        height: 52,
-                        child: ElevatedButton(
-                          onPressed: _isLoading ? null : _onRegisterPressed,
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primaryDark,
-                            foregroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 24,
+                      vertical: 32,
+                    ),
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 280),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            const Text(
+                              'Sign Up',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 28,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.primaryDark,
+                              ),
                             ),
-                          ),
-                          child: _isLoading
-                              ? const SizedBox(
-                                  height: 22,
-                                  width: 22,
-                                  child: CircularProgressIndicator(
-                                    color: Colors.white,
-                                    strokeWidth: 2,
-                                  ),
-                                )
-                              : const Text(
-                                  'REGISTER',
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    letterSpacing: 1,
-                                  ),
+                            const SizedBox(height: 24),
+
+                            AuthTextField(
+                              controller: _usernameController,
+                              hint: 'Enter your username',
+                              icon: Icons.person_outline,
+                            ),
+                            const SizedBox(height: 14),
+
+                            AuthTextField(
+                              controller: _emailController,
+                              hint: 'Enter your email',
+                              icon: Icons.mail_outline,
+                              keyboardType: TextInputType.emailAddress,
+                            ),
+                            const SizedBox(height: 14),
+
+                            AuthTextField(
+                              controller: _passwordController,
+                              hint: 'Enter your password',
+                              icon: Icons.lock_outline,
+                              obscureText: _controller.isPasswordObscured,
+                              suffix: IconButton(
+                                icon: Icon(
+                                  _controller.isPasswordObscured
+                                      ? Icons.visibility_outlined
+                                      : Icons.visibility_off_outlined,
+                                  color: AppColors.hintGrey,
                                 ),
+                                onPressed: _controller.togglePasswordVisibility,
+                              ),
+                            ),
+                            const SizedBox(height: 14),
+
+                            AuthTextField(
+                              controller: _confirmController,
+                              hint: 'Confirm Your password',
+                              icon: Icons.lock_outline,
+                              obscureText:
+                                  _controller.isConfirmPasswordObscured,
+                              suffix: IconButton(
+                                icon: Icon(
+                                  _controller.isConfirmPasswordObscured
+                                      ? Icons.visibility_outlined
+                                      : Icons.visibility_off_outlined,
+                                  color: AppColors.hintGrey,
+                                ),
+                                onPressed:
+                                    _controller.toggleConfirmPasswordVisibility,
+                              ),
+                            ),
+                            const SizedBox(height: 20),
+
+                            PrimaryActionButton(
+                              label: 'REGISTER',
+                              isLoading: _controller.isLoading,
+                              onPressed: _onRegisterPressed,
+                            ),
+                          ],
                         ),
                       ),
-                      const SizedBox(height: 24),
-
-                      // Social icons (no text, as in the design)
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          _buildSocialIcon(
-                            iconPath: AppInfo.googleIconPath,
-                            onTap: () {
-                              // TODO: Add Google sign-up.
-                            },
-                          ),
-                          const SizedBox(width: 32),
-                          _buildSocialIcon(
-                            iconPath: AppInfo.facebookIconPath,
-                            onTap: () {
-                              // TODO: Add Facebook sign-up.
-                            },
-                          ),
-                        ],
-                      ),
-                    ],
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildTextField({
-    required TextEditingController controller,
-    required String hint,
-    required IconData icon,
-    bool obscureText = false,
-    Widget? suffix,
-  }) {
-    return TextField(
-      controller: controller,
-      obscureText: obscureText,
-      decoration: InputDecoration(
-        hintText: hint,
-        hintStyle: const TextStyle(color: AppColors.hintGrey, fontSize: 14),
-        prefixIcon: Icon(icon, color: AppColors.hintGrey),
-        suffixIcon: suffix,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 16,
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.borderGrey),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(
-            color: AppColors.primaryDark,
-            width: 1.5,
+            ],
           ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSocialIcon({
-    required String iconPath,
-    required VoidCallback onTap,
-  }) {
-    return InkWell(
-      onTap: onTap,
-      customBorder: const CircleBorder(),
-      child: Padding(
-        padding: const EdgeInsets.all(8),
-        child: Image.asset(
-          iconPath,
-          width: 28,
-          height: 28,
-          fit: BoxFit.contain,
-          errorBuilder: (context, error, stackTrace) =>
-              const SizedBox(width: 28, height: 28),
         ),
       ),
     );
