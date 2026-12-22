@@ -6,7 +6,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../const/app_colors.dart';
 import '../controller/account_controller.dart';
-import '../controller/local_data_controller.dart';
+import '../local_database/local_data_controller.dart';
 import '../model/account_model.dart';
 import 'notifications_view.dart';
 import '../widgets/profile_avatar.dart';

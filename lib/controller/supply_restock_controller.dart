@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import 'local_data_controller.dart';
+import '../local_database/local_data_controller.dart';
 import '../model/product_model.dart';
 import '../model/purchase_order_model.dart';
 

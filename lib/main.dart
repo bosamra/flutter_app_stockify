@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'controller/local_data_controller.dart';
+import 'local_database/local_data_controller.dart';
 import 'model/app_info.dart';
 import 'view/splash_view.dart';
 import 'const/app_colors.dart';

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../const/app_colors.dart';
-import '../controller/local_auth_controller.dart';
+import '../local_database/local_auth_controller.dart';
 import '../model/notification_model.dart';
 
 class NotificationsView extends StatefulWidget {

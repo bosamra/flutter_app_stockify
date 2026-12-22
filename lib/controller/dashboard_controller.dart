@@ -1,4 +1,4 @@
-import 'local_data_controller.dart';
+import '../local_database/local_data_controller.dart';
 import '../model/dashboard_model.dart';
 
 class DashboardController {

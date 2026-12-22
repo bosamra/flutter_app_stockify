@@ -4,7 +4,7 @@ import 'dart:math';
 import 'package:crypto/crypto.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../model/local_auth_model.dart';
+import 'local_auth_model.dart';
 import '../model/notification_model.dart';
 
 class LocalAuthController {

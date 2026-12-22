@@ -1,4 +1,4 @@
-import 'notification_model.dart';
+import '../model/notification_model.dart';
 
 class LocalAuthAccountModel {
   const LocalAuthAccountModel({

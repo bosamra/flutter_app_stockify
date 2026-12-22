@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../const/app_colors.dart';
-import '../controller/local_auth_controller.dart';
+import '../local_database/local_auth_controller.dart';
 import '../model/app_info.dart';
 import '../widgets/auth_text_field.dart';
 import '../widgets/primary_action_button.dart';

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../const/app_colors.dart';
-import '../controller/local_data_controller.dart';
+import '../local_database/local_data_controller.dart';
 import '../controller/supply_restock_controller.dart';
 import '../model/purchase_order_model.dart';
 import 'purchase_order_form_dialog.dart';

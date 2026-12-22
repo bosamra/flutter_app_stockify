@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import 'local_auth_controller.dart';
+import '../local_database/local_auth_controller.dart';
 import '../model/login_model.dart';
 
 class LoginController extends ChangeNotifier {

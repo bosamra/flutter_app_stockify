@@ -6,8 +6,8 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../model/account_model.dart';
-import 'local_auth_controller.dart';
-import 'local_data_controller.dart';
+import '../local_database/local_auth_controller.dart';
+import '../local_database/local_data_controller.dart';
 
 class AccountController extends ChangeNotifier {
   AccountController({
